@@ -20,6 +20,7 @@ Existing authorization remains valid within its scope.
 | [`codebase-handbook`](skills/codebase-handbook/SKILL.md) | Navigating codebases and maintaining technical handbooks | Grouped module/feature file index and standalone HTML design handbook | Context: consult an existing handbook or assess change impact; initialization requires a request, other writes require authorization |
 | [`clarify-development-request`](skills/clarify-development-request/SKILL.md) | Discussing development ideas and agreeing on goals, scope, behavior, and acceptance | Agreed requirements; optional `brief.md` | Context: requested step-by-step discussion or material unresolved choices; honor explicit pre-implementation checkpoints; a brief requires a request or agreement |
 | [`write-technical-spec`](skills/write-technical-spec/SKILL.md) | Assessing design risk; writing, updating, and reviewing specs, including a default implementation simplicity constraint and final complexity review | `design.md` and supporting documents as needed | Context: assess material design risks; confirm proposed documents unless already requested |
+| [`record-project-decisions`](skills/record-project-decisions/SKILL.md) | Record settled design and optimization decisions | Dated entries in `.record-project-decisions/decisions.md` by default | On request or automatically at task close when the rationale would be hard to recover from code |
 | [`maintain-task-checkpoints`](skills/maintain-task-checkpoints/SKILL.md) | Preserving task state that is costly to reconstruct and resuming work | `STATE.md` | Context: assess recovery needs and confirm justified proposals; explicit requests authorize creation, then maintain within scope; check existing records on resume |
 | [`develop-with-tdd`](skills/develop-with-tdd/SKILL.md) | Using focused TDD for regressions, complex logic, and contract changes | Code and tests | Context: regressions, complex logic, or contract changes; also on request; confirm substantial scope expansion |
 | [`review-code-changes`](skills/review-code-changes/SKILL.md) | Reviewing diffs and fixing authorized findings | Review findings; authorized fixes | Request: review a diff; fixes require explicit authorization, persistent reports require a request or agreement |
@@ -60,6 +61,7 @@ npx skills update --global \
   codebase-handbook \
   clarify-development-request \
   write-technical-spec \
+  record-project-decisions \
   maintain-task-checkpoints \
   develop-with-tdd \
   review-code-changes \

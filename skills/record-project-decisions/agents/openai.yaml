@@ -1,0 +1,4 @@
+interface:
+  display_name: "Record Project Decisions"
+  short_description: "Capture what the project decided and why"
+  default_prompt: "Use $record-project-decisions to record the design choice we settled on and why we chose it."
