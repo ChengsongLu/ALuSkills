@@ -3,7 +3,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 Agent Skills for software development: evaluating proposals, clarifying
-requirements, designing changes, testing, reviewing, and maintaining codebases.
+requirements, designing changes, reviewing, and maintaining codebases.
 Each Skill works independently and uses evidence with effort proportionate to
 the task. Choose the ones you need; no fixed sequence is required.
 
@@ -22,7 +22,6 @@ Existing authorization remains valid within its scope.
 | [`write-technical-spec`](skills/write-technical-spec/SKILL.md) | Assessing design risk; writing, updating, and reviewing specs, including a default implementation simplicity constraint and final complexity review | `design.md` and supporting documents as needed | Context: assess material design risks; confirm proposed documents unless already requested |
 | [`record-project-decisions`](skills/record-project-decisions/SKILL.md) | Record settled design and optimization decisions | Dated entries in `.record-project-decisions/decisions.md` by default | On request or automatically at task close when the rationale would be hard to recover from code |
 | [`maintain-task-checkpoints`](skills/maintain-task-checkpoints/SKILL.md) | Preserving task state that is costly to reconstruct and resuming work | `STATE.md` | Context: assess recovery needs and confirm justified proposals; explicit requests authorize creation, then maintain within scope; check existing records on resume |
-| [`develop-with-tdd`](skills/develop-with-tdd/SKILL.md) | Using focused TDD for regressions, complex logic, and contract changes | Code and tests | Context: regressions, complex logic, or contract changes; also on request; confirm substantial scope expansion |
 | [`review-code-changes`](skills/review-code-changes/SKILL.md) | Reviewing diffs and fixing authorized findings | Review findings; authorized fixes | Request: review a diff; fixes require explicit authorization, persistent reports require a request or agreement |
 | [`commit-changes`](skills/commit-changes/SKILL.md) | Committing authorized changes with informative messages | Git commit | Request: commit changes; follow repository approval rules and honor existing approval |
 | [`write-weekly-report`](skills/write-weekly-report/SKILL.md) | Summarizing a week's Git commits | Weekly report | Request: write a weekly report or summarize a week of commits |
@@ -47,7 +46,7 @@ Install one Skill for a specific agent:
 
 ```bash
 npx skills add ChengsongLu/ALuSkills \
-  --skill develop-with-tdd --global --agent codex --yes
+  --skill review-code-changes --global --agent codex --yes
 ```
 
 Replace the Skill name and agent with the ones you need. Common agent values
@@ -63,7 +62,6 @@ npx skills update --global \
   write-technical-spec \
   record-project-decisions \
   maintain-task-checkpoints \
-  develop-with-tdd \
   review-code-changes \
   commit-changes \
   write-weekly-report
