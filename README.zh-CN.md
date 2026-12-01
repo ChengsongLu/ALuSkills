@@ -18,7 +18,6 @@ Agent 决定；目前没有覆盖所有任务的常驻规则。用户可用自�
 | [`codebase-handbook`](skills/codebase-handbook/SKILL.md) | 导航代码库，维护技术手册 | 按模块与功能分组的文件索引、可独立阅读的 HTML 设计手册 | 按场景：查阅已有手册或评估变更影响；初始化须主动请求，其他写入须有授权 |
 | [`clarify-development-request`](skills/clarify-development-request/SKILL.md) | 逐步讨论开发想法，明确目标、范围、行为和验收标准 | 达成共识的需求；可选 `brief.md` | 按场景：用户要求逐步讨论，或存在影响结果的未决事项；遵守明确的开发前确认要求；生成简报须用户要求或同意 |
 | [`write-technical-spec`](skills/write-technical-spec/SKILL.md) | 评估设计风险，编写、更新和审查技术规格；默认写入实施简化约束，完成后复查复杂度与防御是否适度 | `design.md`；按需补充配套文档 | 按场景：自动评估重要设计风险；主动建议生成文档须确认，明确请求则直接开展 |
-| [`record-project-decisions`](skills/record-project-decisions/SKILL.md) | 记录已确定的设计和优化决策及其原因 | 默认在 `.record-project-decisions/decisions.md` 按日期追加条目 | 用户要求时记录；开发收尾时，若理由难以从代码还原则自动记录 |
 | [`maintain-task-checkpoints`](skills/maintain-task-checkpoints/SKILL.md) | 保存难以重建的任务状态，恢复中断工作 | `STATE.md` | 自动评估恢复需要，必要时提议并经确认创建；明确请求直接创建，授权后持续维护，恢复时核查已有记录 |
 | [`review-code-changes`](skills/review-code-changes/SKILL.md) | 审查代码差异，修复已授权的问题 | 审查结论；授权后的修复 | 用户请求审查变更；修复须明确授权，报告落盘须要求或同意 |
 | [`commit-changes`](skills/commit-changes/SKILL.md) | 用信息完整的提交说明提交已授权变更 | Git 提交 | 用户主动要求提交；遵循仓库审批规则，已满足的确认不重复询问 |
@@ -58,7 +57,6 @@ npx skills update --global \
   codebase-handbook \
   clarify-development-request \
   write-technical-spec \
-  record-project-decisions \
   maintain-task-checkpoints \
   review-code-changes \
   commit-changes \
