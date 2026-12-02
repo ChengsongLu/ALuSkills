@@ -1,132 +1,82 @@
 ---
 name: codebase-handbook
-description: Use an existing handbook for codebase questions and assess changes affecting its documented behavior. Also initialize or maintain a handbook when requested; skip unrelated or mechanical edits.
+description: Use an existing Markdown codebase handbook to orient in a repository or assess whether code changes affect documented architecture and behavior. Also initialize, update, or audit a handbook when requested; skip unrelated or localized mechanical edits.
 ---
 
 # Codebase Handbook
 
-Maintain a readable technical book explaining the repository's purpose,
-architecture, important runtime flows, state ownership, and change boundaries.
-Help developers understand the system and help Agents locate current evidence.
-Use one canonical body of Markdown chapters, a compact navigation index and
-manifest, and a generated HTML reading view. For a multi-domain system, organize
-major domain categories into parts, module designs into chapters, and their
-mechanisms into sections. For each feature, maintain a standalone design
-explanation and a grouped file index in the manifest. Use the hierarchy and
-scope guidance in references/book-model.md and the index contract in
-references/handbook-spec.md.
+Maintain a concise, evidence-grounded Markdown handbook explaining the
+repository's architecture, core flows, state ownership, failure boundaries, and
+change risks. Focus on the mental model that cannot be guessed from file names
+alone, so both humans (in an IDE, Git host, or Markdown viewer) and Agents can
+orient quickly without drowning in stale file catalogs.
 
-## Start and choose a workflow
+## Layout
 
-Locate the project root and applicable repository instructions. For implicit
-invocation, skip mechanical, tests-only, or localized behavior-preserving edits
-unless repository rules require consultation. If no handbook exists, continue
-the underlying task; initialize only on explicit request.
+Store all handbook files under the project-root `.codebase-handbook/`:
 
-For applicable work, read `.codebase-handbook/config.yaml` and `preferences.md`
-once, refreshing them only if changed. Apply current user instructions first,
-then repository rules, preferences, configuration, and these defaults. Choose
-the entry point from the task: use the index for orientation or match known
-paths, symbols, and concepts in the manifest. Retrieve only relevant sections;
-use the navigation workflow for missing matches and evidence checks.
+```text
+.codebase-handbook/
+├── index.md              # System overview, domain/module map, reading paths, open gaps
+├── preferences.md        # Optional user-maintained scope and conventions (read-only)
+└── <module>.md           # Or <domain>/<module>.md for multi-domain repositories
+```
 
-Read the matching section of [workflows.md](references/workflows.md):
+- Small or single-domain repositories can keep module chapters flat; multi-domain
+  repositories group module chapters under domain directories and mirror that
+  grouping in `index.md`.
+- Keep all chapters inside `.codebase-handbook/` using relative links; never
+  follow symlinks outside it.
+- Do not generate HTML, YAML manifests, or build caches. Keep Markdown as the
+  single source of truth.
+- Match the language of maintained repository docs or the user's request.
 
-- **Navigate:** read-only answers and source discovery.
-- **Initialize:** also read [book-model.md](references/book-model.md),
-  [handbook-spec.md](references/handbook-spec.md), and
-  [evidence-and-writing.md](references/evidence-and-writing.md).
-- **Assess or synchronize a code change:** inspect impact first; source changes
-  are separately authorized work, outside this Skill's write scope.
-- **Audit or restructure:** also read the book model and specification. Read
-  the writing guide when editing prose.
-- **Build HTML:** read [html-view.md](references/html-view.md).
+## Workflows
+
+Choose the workflow from the request and repository state:
+
+- **Navigate (read-only):** Start from `index.md` and read only the relevant
+  chapters. Treat the handbook as a map, not proof: recheck current source,
+  callers, registration, and tests before making behavior-sensitive claims or
+  code edits. Report material gaps without editing the handbook.
+- **Initialize (explicit request only):** If no handbook exists during ordinary
+  work, continue the underlying task without proposing initialization. When
+  requested, discover tracked responsibilities, flows, state owners, and
+  contracts; explain the planned scope and exclusions; write `index.md` and a
+  representative module chapter first to calibrate depth, then cover the agreed
+  modules. Keep unfinished chapters clearly marked as draft and list gaps in
+  `index.md`.
+- **Assess or update after code changes:** Inspect the relevant diff (working
+  tree, commit range, or branch merge base) against documented modules. A path
+  match is a reason to inspect, not to rewrite. If nothing durable changed,
+  report no update needed. If invoked implicitly without update authorization,
+  report the concrete impact and ask before writing. When updating, edit
+  affected sections in place and refresh `index.md` if modules or gaps changed.
+- **Audit or restructure:** An audit is read-only unless edits are authorized.
+  Compare current code with documented responsibilities, flows, links, and entry
+  paths; flag stale claims, broken links, duplication, and missing coverage.
+
+For drafting, updating, or auditing chapter prose, read
+[references/writing-guide.md](references/writing-guide.md).
 
 ## Boundaries
 
-- Write only inside `.codebase-handbook/`. Source, tests, ordinary documents,
-  and Agent instructions are read-only evidence. Keep handbook consumption and
-  validation self-contained; do not add handbook dependencies to project tests,
-  documentation, or Agent instructions. Never add maintenance hooks or modify
-  ignore rules. Do not decide the handbook's Git tracking policy.
-- Use tracked files as the default inventory; exclude dependencies, generated
-  content, binaries, and caches. Read relevant ignored files only when already
-  authorized, non-sensitive, and permitted by project policy.
-- Preserve unrelated changes and concurrent edits. Never rewrite a chapter
-  solely to match a new template or migrate existing metadata unnecessarily.
-- Do not edit `preferences.md`, `Maintainer notes`, or content enclosed by
-  `codebase-handbook:preserve` markers. Preserve uncertain statements and flag
-  them for review rather than silently removing them.
-- Within authorized affected sections, consolidate duplicate explanations and
-  replace superseded statements using current evidence. Preserve unique valid
-  information and unknown structured fields.
-- Never record secrets or private runtime data as examples or evidence.
-
-## Quality standard
-
-When maintaining an existing handbook, check it against the current Skill's
-requirements as well as current repository evidence. Apply this to affected
-sections and their navigation during a local update, and to the whole agreed
-scope during overall maintenance or audit. Correct in-scope inconsistencies,
-redundancy, and missing guidance; do not preserve obsolete conventions merely
-because the handbook was generated by an older Skill. Preserve valid content,
-project preferences, protected sections, and compatible metadata. Report
-changes requiring broader restructuring or migration instead of silently
-expanding the task. Read-only use reports relevant gaps without editing.
-
-Explain key mechanisms concisely: prefer diagrams for flows, tables for
-comparisons, and trees for directories; use prose for reasons and material
-boundaries. Do not repeat visual content row by row or omit safety conditions
-to shorten it. Keep each fact's main explanation in one place and link elsewhere.
-Use the [writing guide](references/evidence-and-writing.md) for drafting and
-local compression. Trace entry points, registration, callers, state, configuration, consumers and
-tests. Index all directly relevant files discovered, grouped by responsibility,
-with a short role for each. Search shared paths across features. On updates
-also discover additions, renames and removals. At the Agent entry point state
-that files may be missing and require a current caller, registration and test
-search before editing. Keep the file list out of authored prose;
-avoid durable line numbers.
-
-Write each feature from current implementation, configuration and test evidence.
-Explain its purpose, then the main flow, with branch conditions and commit or
-termination points where they occur. Use text diagrams for flows, trees for
-ownership, and tables for scenario differences when helpful. Explain relevant
-state, rationale, failure and recovery boundaries. The HTML chapter must answer
-the reader's design question on its own, even in a repository with no design
-documents. Never require a separate design manuscript during generation.
-
-The manifest routes readers to chapters and evidence. It is not an exhaustive
-knowledge database. Add metadata only when it helps retrieval or maintenance;
-use the [book model](references/book-model.md) to identify significant gaps.
-
-Assign `verified` only after checking both material claims against current
-evidence and design coverage against the writing guide's semantic review.
-Record helper validation separately. Recheck current source for
-behavior-sensitive answers and code changes, even when the chapter is verified.
-Separate current behavior, documented intent, inference, and uncertainty. Do not parse generated HTML as an Agent evidence source.
-
-## Helpers
-
-Install the helper dependency in the environment used to run these commands:
-
-```bash
-python3 -m pip install -r <skill-dir>/scripts/requirements.txt
-python3 <skill-dir>/scripts/initialize_handbook.py --project-root <project-root>
-python3 <skill-dir>/scripts/build_handbook.py --project-root <project-root>
-python3 <skill-dir>/scripts/validate_handbook.py --project-root <project-root>
-```
-
-Initialization refuses to overwrite an existing handbook and creates only a
-shell; discovery and writing still follow. Build after changing handbook inputs.
-Validation checks structure, chapter anchors, source paths, and HTML input
-freshness. It does not verify source symbols, external-document anchors, prose
-accuracy, or semantic coverage.
+- Write only inside `.codebase-handbook/`. Source code, tests, ordinary docs,
+  and Agent instructions are read-only evidence. Never modify `.gitignore`, add
+  hooks, or stage handbook files unless explicitly asked.
+- Inspect tracked files by default; exclude dependencies, generated files,
+  binaries, and caches. Never record secrets or private runtime data.
+- Never edit `preferences.md`, `Maintainer notes` sections, or blocks between
+  `<!-- codebase-handbook:preserve:start -->` and
+  `<!-- codebase-handbook:preserve:end -->`. If protected content conflicts with
+  current code, preserve it and flag the conflict.
+- Preserve unrelated edits and valid existing handbook structure. During local
+  updates, do not rewrite an entire legacy handbook merely to match new layout
+  conventions; report broader restructuring opportunities instead.
 
 ## Finish
 
-For initialization, cover the agreed major responsibilities and reading paths,
-with remaining gaps visible. Do not call unfinished discovery complete merely
-because validation passes. For updates, briefly report changed chapters,
-material inspected-but-unchanged areas, unresolved items, build and validation
-results, and semantic limits. Read-only work does not require a rebuild or
-handbook writes.
+Verify relative links and referenced entry paths in every file you wrote or
+edited. Report changed chapters, verified-unchanged areas, remaining gaps or
+uncertainties, and note explicitly that the handbook is a point-in-time map
+requiring current source checks before code edits.

@@ -1,54 +1,83 @@
 ---
 name: write-technical-spec
-description: Assess material design risks, or create, update, and review technical specifications. Use for interacting contracts, state, migration, or recovery concerns; skip clear localized low-risk changes.
+description: Create, update, or review a grounded technical specification before implementing complex or high-risk changes. Use when requested or when changes involve interacting contracts, state transitions, persistence, migrations, concurrency, security, or recovery boundaries; skip localized low-risk changes.
 ---
 
 # Write Technical Spec
 
-Assess, create, update, or review a technical specification using current repository evidence. Keep creation, revision, and read-only review distinct; make the workflow self-contained and do not delegate any part of it to another Skill.
+Author, update, or review a concise, implementation-ready technical
+specification grounded in current repository code.
 
-## Select the operating mode
+## Modes
 
-Read enough repository and specification context to select one mode before taking action:
+- **Create / Update:** Investigate current code, tests, contracts, and analogous
+  modules first, then write or revise the spec within authorized scope. When
+  updating an existing spec, verify it belongs to the same design effort and
+  preserve confirmed decisions.
+- **Review (read-only):** Inspect an existing spec for implementation readiness
+  using [references/readiness-review.md](references/readiness-review.md). Do not
+  edit specs, source code, or repository files unless remediation is explicitly
+  requested.
 
-- **Assess or create:** Use the entry assessment below for explicit requests or development work whose request or repository evidence reveals material design risk. Assessment alone does not authorize specification artifacts. Explicit authoring requests authorize the requested artifacts; confirm only implicitly proposed artifacts or material scope expansion.
-- **Update:** Locate the existing specification by scope and evidence, confirm it is the same design effort, and edit only within the user's authorized scope. Ask again only for a material scope expansion or unresolved design decision.
-- **Review:** Inspect an existing specification for implementation readiness. Treat a review request as read-only unless the user explicitly asks for remediation; do not edit specifications, source, tests, repository metadata, or persistent review artifacts.
+If repository facts leave a decision open that changes contracts, scope, data,
+state, security, compatibility, or acceptance criteria, explain the impact and
+ask the user before locking it in. Decide reversible local implementation
+details directly without adding approval gates.
 
-Do not send review requests through the creation gates. If the target specification or requested review baseline cannot be identified safely, ask the user for the missing location or scope.
+## Default layout
 
-Resolve missing inputs within this Skill. Investigate repository facts first. When a remaining choice would change semantics, contracts, scope, data, state, security, visible behavior, compatibility, or acceptance criteria, explain the unresolved decision and its impact, then ask the user directly. Do not continue past the affected gate until it is resolved. Leave reversible local implementation choices to the plan when they cannot affect observable behavior or acceptance.
+Use the user- or repository-specified path when given; otherwise write under
+project-root `.write-technical-spec/`:
 
-## Assess whether to enter the specification workflow
+```text
+.write-technical-spec/
+└── YYYY_MM_DD_<feature>_NNN/
+    ├── design.md        # Default single-file spec (decisions, flows, plan, validation)
+    ├── flow.md          # Optional: only when requested or core flows need a standalone view
+    └── implement.md     # Optional: only when multi-phase execution warrants a separate plan
+```
 
-Apply this read-only assessment before implementing the affected behavior when
-the request or repository investigation reveals the risks below. Do not wait
-for the user to mention a specification. Reassess if later investigation exposes
-material design risk that was not apparent initially; do not repeat an already
-resolved gate unless its scope or risk materially changes.
+- Default to a **single `design.md`**. Split into `flow.md` or `implement.md`
+  only when requested or genuinely clearer; never split just to match a
+  template.
+- Start `NNN` at `000` for each independent spec; never overwrite an existing
+  spec. Never modify `.gitignore` or stage spec files unless explicitly asked.
+- Treat completed specs as historical snapshots—do not batch-rewrite old specs
+  when conventions change. When a spec conflicts with current code/tests, code
+  and tests are authoritative.
 
-1. Read enough repository instructions, documentation conventions, current implementation, relevant tests, existing specifications, and analogous modules to assess the affected behavior.
-2. Assess actual complexity and risk rather than using file count or request length as a proxy. Consider:
-   - changes to public contracts, user-visible behavior, data, state, or schemas;
-   - coordination across modules, services, processes, or external systems;
-   - concurrency, security, privacy, migration, compatibility, deployment, or rollback concerns;
-   - multiple meaningful branches, failure modes, recovery paths, or side effects;
-   - unresolved tradeoffs that implementation should not decide implicitly.
-3. Recommend entering the specification workflow when several of these concerns interact, when the change has material risk, or when repository rules require a spec. Recommend skipping it for localized, low-risk work whose behavior and validation are already clear.
-4. If implicit assessment finds localized low-risk work with clear behavior and validation, stop this workflow and continue the requested task without an entry-confirmation question or artifacts. For an explicit assessment or specification request, report the recommendation even when it is to skip.
-5. When implicitly recommending a specification, explain the task-specific reason and proposed document set in one confirmation question before writing. Continue unaffected authorized work. If the user declines, return to the requested task and resolve any remaining behavior decision directly.
+## What `design.md` should cover
 
-An explicit request to create a specification authorizes its requested scope and
-artifacts. Honor requested flow documents without asking again. For an unspecified
-document set, choose the smallest useful set under the authoring guidance; explain
-that choice without a separate approval gate. Confirm only a material scope
-expansion, an unresolved design decision, or a user-required review checkpoint.
+Match the repository's documentation language and conventions. Omit inapplicable
+sections and avoid speculative file inventories or test boilerplate.
 
-## Read only the selected workflow
+- **Context, goals, scope, and non-goals**
+- **Current state and module boundaries** (verified against real paths/symbols)
+- **Core flow, data model, and state transitions** (use short Mermaid diagrams
+  only when they clarify branches, commit points, or failure/recovery paths)
+- **Contracts and compatibility** (public interfaces, configs, migrations,
+  rollout/rollback)
+- **Invariants and failure boundaries** (security, privacy, concurrency,
+  idempotency, partial failures, retries, side effects—state the invariant and
+  the sequence that enforces it)
+- **Key tradeoffs and open risks**
+- **Concise implementation steps and validation strategy** (ordered changes and
+  focused checks for acceptance criteria and critical failure boundaries)
 
-- For assessment alone, stop after the assessment above; load no authoring guide.
-- For creation or updates, read [authoring.md](references/authoring.md).
-- For a standalone readiness review, read [readiness-review.md](references/readiness-review.md).
-  Keep it read-only. Authoring also uses this review once the requested set is complete,
-  including its evidence-based complexity and proportionality check. Do not treat
-  successful formatting or file-reference checks as design review.
+If `flow.md` is requested, focus it on high-level Mermaid core/subflows, branch
+triggers, and failure/recovery paths without duplicating schemas or detailed
+implementation steps. If `implement.md` is warranted, move ordered execution
+phases, exact file/schema changes, and verification commands there and link it
+from `design.md`.
+
+## Final readiness check and delivery
+
+Before delivering any new or updated spec, run a single pass of
+[references/readiness-review.md](references/readiness-review.md), including its
+complexity and proportionality check. Fix ordinary wording, omissions, and local
+over-engineering directly; ask only before changing confirmed scope, contracts,
+or product decisions.
+
+Deliver a brief summary, the readiness verdict, any remaining blockers, and
+links to the spec files. Authoring a spec does not itself authorize coding—stop
+after delivery unless implementation was also authorized.

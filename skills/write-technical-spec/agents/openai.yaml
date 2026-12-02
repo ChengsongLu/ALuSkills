@@ -1,4 +1,4 @@
 interface:
   display_name: "Write Technical Spec"
-  short_description: "Assess spec needs, author, and review designs"
-  default_prompt: "Use $write-technical-spec to assess, author, update, or review this specification as requested, pausing only for unresolved material decisions or scope expansion."
+  short_description: "Create, update, or review technical specs"
+  default_prompt: "Use $write-technical-spec to create, update, or review a grounded technical specification (defaulting to a single design.md) and check it for readiness and proportionate complexity."

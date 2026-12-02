@@ -48,10 +48,9 @@ changes is not approval to commit.
 ## Confirm and commit
 
 1. Follow the user's authorization and repository approval requirements. By
-   default show the complete proposed message and covered files before committing.
-   Wait for confirmation unless the user already approved them or explicitly
-   authorized committing without another message review. Do not repeat an
-   already satisfied approval gate.
+   default, show the complete proposed message and covered files and wait for
+   confirmation. Skip re-confirming if the user already approved them or
+   authorized committing directly.
 2. Preserve the approved title, body, and line breaks exactly; when message
    drafting was delegated, commit the message prepared within that authorization.
 3. Report the commit hash, title, and any remaining uncommitted changes.

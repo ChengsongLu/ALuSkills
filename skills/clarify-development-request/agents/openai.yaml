@@ -1,4 +1,4 @@
 interface:
   display_name: "Clarify Development Request"
   short_description: "Discuss development requirements step by step"
-  default_prompt: "Use $clarify-development-request to discuss this development request step by step, establish goals, scope, behavior, and acceptance, and respect any requested confirmation before implementation. Create a brief only when requested or agreed."
+  default_prompt: "Use $clarify-development-request to align on goals, scope, behavior, and acceptance one key decision at a time using repository facts, without starting implementation until confirmed."

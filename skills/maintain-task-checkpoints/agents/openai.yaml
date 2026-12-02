@@ -1,4 +1,0 @@
-interface:
-  display_name: "Maintain Task Checkpoints"
-  short_description: "Assess recovery needs and maintain authorized checkpoints"
-  default_prompt: "Use $maintain-task-checkpoints to assess recovery needs and propose a checkpoint only when justified, create one when I request or approve it, or verify an existing checkpoint when resuming work."

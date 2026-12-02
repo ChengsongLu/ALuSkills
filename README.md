@@ -2,92 +2,64 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Agent Skills for software development: evaluating proposals, clarifying
-requirements, designing changes, reviewing, and maintaining codebases.
-Each Skill works independently and uses evidence with effort proportionate to
-the task. Choose the ones you need; no fixed sequence is required.
+Independent, zero-dependency Agent Skills for software development—covering
+proposal review, requirement clarification, technical design, codebase
+documentation, code review, Git commits, and weekly reports.
+
+Use any Skill on its own in natural language; no fixed sequence or external
+runtime dependencies are required.
 
 ## Skills
 
-Follow a Skill link for details. The table describes declared usage conditions;
-actual selection depends on the host agent. None is an always-on rule for every
-task. Requests can be made in natural language; no Skill name is required.
-Existing authorization remains valid within its scope.
+Click a Skill name to view its full instructions. Each Skill is loaded on demand
+rather than acting as an always-on global rule.
 
-| Skill | Use it for | Output | Activation and confirmation |
-| --- | --- | --- | --- |
-| [`reason-from-evidence`](skills/reason-from-evidence/SKILL.md) | Evaluating proposals without reflexive agreement or opposition | Judgment and supporting reasons | Context: proposal discussions or challenges to a conclusion; no entry confirmation |
-| [`codebase-handbook`](skills/codebase-handbook/SKILL.md) | Navigating codebases and maintaining technical handbooks | Grouped module/feature file index and standalone HTML design handbook | Context: consult an existing handbook or assess change impact; initialization requires a request, other writes require authorization |
-| [`clarify-development-request`](skills/clarify-development-request/SKILL.md) | Discussing development ideas and agreeing on goals, scope, behavior, and acceptance | Agreed requirements; optional `brief.md` | Context: requested step-by-step discussion or material unresolved choices; honor explicit pre-implementation checkpoints; a brief requires a request or agreement |
-| [`write-technical-spec`](skills/write-technical-spec/SKILL.md) | Assessing design risk; writing, updating, and reviewing specs, including a default implementation simplicity constraint and final complexity review | `design.md` and supporting documents as needed | Context: assess material design risks; confirm proposed documents unless already requested |
-| [`maintain-task-checkpoints`](skills/maintain-task-checkpoints/SKILL.md) | Preserving task state that is costly to reconstruct and resuming work | `STATE.md` | Context: assess recovery needs and confirm justified proposals; explicit requests authorize creation, then maintain within scope; check existing records on resume |
-| [`review-code-changes`](skills/review-code-changes/SKILL.md) | Reviewing diffs and fixing authorized findings | Review findings; authorized fixes | Request: review a diff; fixes require explicit authorization, persistent reports require a request or agreement |
-| [`commit-changes`](skills/commit-changes/SKILL.md) | Committing authorized changes with informative messages | Git commit | Request: commit changes; follow repository approval rules and honor existing approval |
-| [`write-weekly-report`](skills/write-weekly-report/SKILL.md) | Summarizing a week's Git commits | Weekly report | Request: write a weekly report or summarize a week of commits |
+| Skill | Use it for | Output |
+| --- | --- | --- |
+| [`reason-from-evidence`](skills/reason-from-evidence/SKILL.md) | Evaluating technical proposals, tradeoffs, or challenged conclusions without reflexive agreement or forced opposition | Grounded judgment and reasons |
+| [`clarify-development-request`](skills/clarify-development-request/SKILL.md) | Aligning on goals, scope, behavior, and acceptance one key decision at a time before coding | Agreed requirements (optional brief) |
+| [`write-technical-spec`](skills/write-technical-spec/SKILL.md) | Creating, updating, or reviewing grounded specs for complex or high-risk changes, with a readiness and complexity check | `design.md` (optional `flow.md` / `implement.md`) |
+| [`codebase-handbook`](skills/codebase-handbook/SKILL.md) | Navigating repositories and maintaining concise Markdown architecture handbooks | `.codebase-handbook/` Markdown docs |
+| [`review-code-changes`](skills/review-code-changes/SKILL.md) | Adversarial diff review for correctness and failure risks, plus re-reviewed remediation when authorized | Review findings; authorized fixes |
+| [`commit-changes`](skills/commit-changes/SKILL.md) | Staging authorized changes and writing clear, accurate Git commit messages | Git commit |
+| [`write-weekly-report`](skills/write-weekly-report/SKILL.md) | Summarizing a week's Git commits (default: since last Friday 18:30) into a flat numbered report | Weekly report |
 
 ## Install and update
 
-Installation requires Node.js and `npx`.
-
-List available Skills:
+Requires Node.js and `npx`.
 
 ```bash
+# List available Skills
 npx skills add ChengsongLu/ALuSkills --list
-```
 
-Install all Skills globally:
-
-```bash
+# Install all Skills globally
 npx skills add ChengsongLu/ALuSkills --skill '*' --global
-```
 
-Install one Skill for a specific agent:
-
-```bash
+# Install one Skill for a specific agent (e.g. codex, claude-code, cursor)
 npx skills add ChengsongLu/ALuSkills \
   --skill review-code-changes --global --agent codex --yes
 ```
 
-Replace the Skill name and agent with the ones you need. Common agent values
-include `codex`, `claude-code`, and `cursor`.
-
-Update the ALuSkills installed globally:
+Update globally installed ALuSkills:
 
 ```bash
 npx skills update --global \
   reason-from-evidence \
-  codebase-handbook \
   clarify-development-request \
   write-technical-spec \
-  maintain-task-checkpoints \
+  codebase-handbook \
   review-code-changes \
   commit-changes \
   write-weekly-report
 ```
 
-Verify the installation:
-
-```bash
-npx skills list --global
-```
-
-Restart the agent or open a new session after installation or update.
-
-## Additional requirements
-
-The `codebase-handbook` Python helpers require Python 3.9+ and PyYAML. Replace
-`/path/to/codebase-handbook` with the installed Skill directory:
-
-```bash
-python3 -m pip install -r /path/to/codebase-handbook/scripts/requirements.txt
-```
-
-Run the helpers with the same Python environment.
+Verify installation with `npx skills list --global`, then restart the agent or
+open a new session.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for structure and validation requirements,
-and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for structure and validation rules, and
+[SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ## License
 

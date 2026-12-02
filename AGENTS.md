@@ -57,8 +57,7 @@ python3 scripts/validate_skills.py
 python3 -m compileall -q skills scripts
 ```
 
-For changes to `codebase-handbook`, also exercise its initialization, build, and
-validation helpers against a temporary project. Report any check that could not
+Report any check that could not
 be run and why; never describe unrun or failing validation as successful.
 
 ## Keep commits focused
