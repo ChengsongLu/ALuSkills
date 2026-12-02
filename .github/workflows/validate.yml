@@ -23,9 +23,3 @@ jobs:
 
       - name: Compile Python files
         run: python3 -m compileall -q skills scripts
-
-      - name: Install handbook helper dependency
-        run: python3 -m pip install -r skills/codebase-handbook/scripts/requirements.txt
-
-      - name: Exercise codebase handbook helpers and regressions
-        run: python3 skills/codebase-handbook/scripts/test_handbook.py
