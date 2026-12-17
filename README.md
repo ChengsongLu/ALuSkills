@@ -4,7 +4,7 @@
 
 Independent, zero-dependency Agent Skills for software development—covering
 proposal review, requirement clarification, technical design, codebase
-documentation, code review, Git commits, and weekly reports.
+documentation, debugging, code review, Git commits, and weekly reports.
 
 Use any Skill on its own in natural language; no fixed sequence or external
 runtime dependencies are required.
@@ -20,9 +20,10 @@ rather than acting as an always-on global rule.
 | [`clarify-development-request`](skills/clarify-development-request/SKILL.md) | Aligning on goals, scope, behavior, and acceptance one key decision at a time before coding | Agreed requirements (optional brief) |
 | [`write-technical-spec`](skills/write-technical-spec/SKILL.md) | Creating, updating, or reviewing grounded specs for complex or high-risk changes, with a readiness and complexity check | `design.md` (optional `flow.md` / `implement.md`) |
 | [`codebase-handbook`](skills/codebase-handbook/SKILL.md) | Navigating repositories and maintaining concise Markdown architecture handbooks | `.codebase-handbook/` Markdown docs |
-| [`review-code-changes`](skills/review-code-changes/SKILL.md) | Adversarial diff review for correctness and failure risks, plus re-reviewed remediation when authorized | Review findings; authorized fixes |
-| [`commit-changes`](skills/commit-changes/SKILL.md) | Staging authorized changes and writing clear, accurate Git commit messages | Git commit |
-| [`write-weekly-report`](skills/write-weekly-report/SKILL.md) | Summarizing a week's Git commits (default: since last Friday 18:30) into a flat numbered report | Weekly report |
+| [`diagnose-and-fix`](skills/diagnose-and-fix/SKILL.md) | Tracing an observed failure to its cause, then fixing and verifying it when authorized | Diagnosis, evidence, and any fix or verification results |
+| [`review-code-changes`](skills/review-code-changes/SKILL.md) | Reviewing diffs across one or more repositories for correctness, simplicity, and failure risks. “Review and fix” includes repairs, simplification, and a fresh review. | Findings, verification results, and commit readiness |
+| [`commit-changes`](skills/commit-changes/SKILL.md) | Committing authorized changes per repository and pushing only when explicitly requested | Commit and push results by repository |
+| [`write-weekly-report`](skills/write-weekly-report/SKILL.md) | Grouping commits from one or more repositories by outcome (since the previous Friday at 18:30 by default) | One numbered weekly report |
 
 ## Install and update
 
@@ -37,10 +38,11 @@ npx skills add ChengsongLu/ALuSkills --skill '*' --global
 
 # Install one Skill for a specific agent (e.g. codex, claude-code, cursor)
 npx skills add ChengsongLu/ALuSkills \
-  --skill review-code-changes --global --agent codex --yes
+  --skill diagnose-and-fix --global --agent codex --yes
 ```
 
-Update globally installed ALuSkills:
+Use `add` for new Skills. To update existing global installations, include
+only the names you installed.
 
 ```bash
 npx skills update --global \
@@ -48,6 +50,7 @@ npx skills update --global \
   clarify-development-request \
   write-technical-spec \
   codebase-handbook \
+  diagnose-and-fix \
   review-code-changes \
   commit-changes \
   write-weekly-report

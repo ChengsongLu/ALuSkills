@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnose and Fix"
+  short_description: "Find the cause of a failure and verify authorized fixes"
+  default_prompt: "Use $diagnose-and-fix to investigate this behavior and explain the cause and the smallest effective fix."

@@ -1,78 +1,80 @@
 ---
 name: review-code-changes
-description: Review a requested code diff for logic, correctness, and adversarial failure risks, or fix identified findings when explicitly authorized. Skip routine implementation self-checks and whole-codebase audits.
+description: Review a diff or pending changes in one or more repositories for correctness, consistency, simplicity, and failure risks. Fix findings when explicitly authorized. Skip routine self-checks, whole-codebase audits, PR approval, and CI management.
 ---
 
 # Review Code Changes
 
-Inspect changed code against its contract and adversarial failure modes. Report
-evidence-backed findings and keep repository files read-only during review.
+## Scope and authorization
 
-## Modes
+- **Review** is read-only by default. Report in the conversation. Write a report
+  only on request, at the specified path or `.review-code-changes/<slug>.md`.
+  Leave staging and `.gitignore` untouched unless asked.
+- **Review and fix** covers confirmed defects and behavior-preserving
+  simplifications within scope. Honor exclusions. No separate approval is
+  needed for each fix. Read [the repair guide](references/remediation.md)
+  before editing.
 
-- **Review (default, read-only):** Report findings in the conversation. Only
-  write a Markdown report file if the user asks for one (use the requested path,
-  or `.review-code-changes/<slug>.md` if unspecified; never modify `.gitignore`
-  or stage it unless asked).
-- **Remediation:** Only when the user explicitly asks to fix specific findings.
-  Read [references/remediation.md](references/remediation.md) before editing
-  code.
+In each requested repository, read the applicable instructions, check the branch
+and status, and inspect the diff for the requested paths and comparison base.
+When asked for all local changes, include staged, unstaged, and untracked files.
+Preserve unrelated work.
 
-Keep scope focused on logic, correctness, reliability, security, compatibility,
-tests, and doc impact in the changed code—not PR approval, CI management, or
-repo-wide audits.
-
-## Establish the baseline
-
-1. Read applicable repository instructions.
-2. Check Git status and diff stats to fix the exact paths under review. Use the
-   requested comparison base without silently substituting another.
-3. Read the diff together with relevant requirements/specs, direct callers,
-   direct dependencies, and affected tests. Preserve unrelated working-tree
-   changes.
-4. Judge risk by changed contracts, state, persistence, concurrency, security,
-   and external side effects—not file count. For high-risk diffs, track coverage
-   in memory across entry contracts, state ownership, persistence/side effects,
-   failure/retry/cancellation paths, and tests so no critical path is skipped.
+Resolve questions using requirements, code, contracts, and project conventions.
+Make routine technical choices independently. When evidence is insufficient,
+defer to the user only for material decisions about product behavior, authorized
+scope, compatibility, acceptance criteria, or costly architectural trade-offs.
 
 ## Review in two passes
 
-**Pass 1 — Contract and structure:** Verify the change actually solves the
-stated problem and stays consistent with requirements, module ownership, public
-interfaces, state/persistence ownership, migrations, compatibility, and docs.
+**1. Contracts and simplicity.** Trace changed behavior through callers and
+dependencies, including across repositories. Check requirements, ownership of
+state and persistence, migrations, compatibility, tests, and docs. Compare what
+producers send with what consumers expect, including defaults and failures.
 
-**Pass 2 — Adversarial behavior:** Drop the happy-path assumption and probe
-applicable failure conditions:
-- failure of any important `await`, commit, write, or external call;
-- partial effects committed before a later failure;
-- auxiliary work (logging, metrics, cleanup, sync) failing after the core commit;
-- stale snapshots or races overwriting newer state;
-- cancellation before the first event, mid-stream, or near completion;
-- retries, recovery, concurrency, and at-least-once delivery duplicating effects;
-- process restart in an intermediate state;
-- sensitive data escaping into responses, logs, files, or diagnostics.
+Look for duplicated logic, validation, or tests. Prefer existing patterns for
+shared behavior and preserve meaningful differences. Challenge abstractions,
+fallbacks, and guards that lack a current requirement or credible risk. Avoid
+adding state or recovery logic for unlikely, low-impact failures. Preserve
+protections for access, data integrity, and high-impact side effects.
 
-Small low-risk diffs may combine both passes without skipping applicable
-adversarial checks. Treat passing tests as evidence, not proof: check whether
-assertions verify the real contract, mocks preserve real failure behavior, and
-state/side-effect changes test failure injection, duplicates, and recovery.
+**2. Adversarial behavior.** Probe plausible failures on each critical path.
+Small, low-risk changes can combine both passes.
 
-## Classify and deliver
+- An `await`, write, commit, or external call fails before or after a side effect.
+- Logging, cleanup, or synchronization fails after the core operation succeeds.
+- Races or stale snapshots overwrite newer state.
+- Cancellation, restart, retries, or repeated delivery leave state inconsistent
+  or duplicate effects.
+- Untrusted input or a failed check bypasses access controls.
+- Sensitive data escapes through responses, logs, files, or diagnostics.
 
-Use one severity scale (or the repository's required vocabulary):
+Check that tests assert observable behavior and mocks reflect how real
+dependencies fail, retry, and recover.
 
-- **Critical:** Data loss, security exposure, outage, or dangerous repeated
-  side effects.
-- **High:** Major functional bug, broken contract, or inconsistent state.
-- **Medium:** Localized or recoverable incorrect behavior.
-- **Low:** Concrete maintainability, doc, or minor UX issue.
+## Verify the final changes
 
-Separate **confirmed defects** from **validation gaps** and **residual risks**.
-Do not report speculation, style preferences, or concerns without a plausible
-trigger as findings.
+Complete required checks even when no defects surface. Reuse valid results and
+run focused tests to fill gaps. When requested or when tests alone cannot
+establish the outcome, call the real interface, verify the service interaction,
+or exercise the affected flow in a browser. Check the observable result.
+Follow project rules and keep external side effects within explicit authorization.
 
-Lead with findings ordered by severity. For each, include: title, file and tight
-line range, severity, code evidence, concrete trigger and consequence, and a
-focused fix direction. Follow with validation performed/not performed, coverage
-limits, and residual risks. If no finding meets the evidence bar, say so plainly
-while noting any real verification gaps.
+## Report findings and readiness
+
+Lead with findings in severity order. Use the repository's scale or these defaults.
+
+- **Critical** — data loss, security exposure, outage, or dangerous repeated effects.
+- **High** — major malfunction, broken contract, or inconsistent state.
+- **Medium** — localized or recoverable incorrect behavior.
+- **Low** — concrete maintenance, documentation, or minor UX issue.
+
+Give the file and lines, evidence, trigger, impact, and proposed or applied fix.
+Omit speculation and style preferences. If no issues remain, say so. Separate
+pending decisions and residual risks from defects. Distinguish automated tests,
+live calls, and UI checks. Explain any missing required checks and their impact.
+
+For pre-commit reviews, state whether the final diff is ready. Required checks
+must pass and any issue or decision affecting correctness or acceptance must
+be resolved. Optional polish need not block. A commit and a push each require
+explicit authorization. Honor existing approvals and repository rules.

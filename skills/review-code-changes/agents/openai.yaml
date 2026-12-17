@@ -1,4 +1,4 @@
 interface:
   display_name: "Review Code Changes"
-  short_description: "Review changes and safely remediate findings"
-  default_prompt: "Use $review-code-changes to inspect this code diff for logic and correctness risks and report findings here; remediate only when I authorize it."
+  short_description: "Review changes, verify behavior, and fix issues when authorized"
+  default_prompt: "Use $review-code-changes to check my changes for defects and unnecessary complexity, verify behavior, and assess commit readiness."

@@ -1,66 +1,36 @@
 # Remediating Review Findings
 
-Read this only after the user explicitly authorizes fixing review findings.
+## Decide what to change
 
-## 1. Lock scope and revalidate findings
+Recheck findings against current code. Report stale or already resolved items
+without editing. Leave excluded and unrelated changes alone.
 
-1. Identify the exact set of findings authorized by the user; do not silently
-   fix excluded findings or mark them resolved/deferred.
-2. Re-check each finding against current code (never rely on stale line
-   numbers). If a finding was inaccurate or already resolved, report that
-   instead of changing code to match the old review.
-3. If fixing a finding exposes an unresolved product/architecture decision or
-   requires expanding the authorized write scope, stop before editing that part,
-   explain the dependency, and ask the user.
+Make local, reversible improvements within scope. If a fix needs a user
+decision or wider authorization, leave that part untouched. Explain what
+is needed and why, then continue with independent fixes.
 
-## 2. Adversarially check the fix design first
+## Fix and simplify
 
-Before editing, design the smallest root-cause fix and challenge it as an
-attacker, failing dependency, and concurrent caller:
+Choose the simplest complete fix for the root cause. Include affected callers,
+tests, and docs within scope. Before editing, check how the fix handles
+untrusted input, permission failures, partial writes, and concurrent calls
+where relevant.
 
-- trust boundaries, auth, validation, escaping, canonicalization, and secret
-  leakage;
-- privilege expansion, insecure defaults, fail-open paths, or bypassed controls;
-- partial failure, rollback, retries, duplicate execution, races, stale state,
-  and exception ordering;
-- compatibility regressions that let callers skip validation or fall back
-  unsafely.
+Remove redundant branches, layers, or tests when the remaining code preserves
+intended behavior and coverage. Check callers, stored data, and external
+contracts before dropping compatibility or recovery logic.
 
-Prefer a narrow change that preserves existing invariants. Plan negative tests
-(or static evidence) for credible abuse and failure paths—not only the happy
-path.
+Show that the original failure no longer occurs. Exercise relevant failure
+paths and add regression coverage where it is missing. Never weaken valid
+assertions or change production behavior to satisfy a stale test.
 
-## 3. Implement and validate
+## Re-review independently
 
-- Fix the root cause and directly affected callers, shared state, tests, and
-  docs within authorized scope; report unrelated pre-existing issues without
-  editing them.
-- Run validation proportional to risk: reproduce or prove the original defect
-  is fixed, and exercise related failure, concurrency, duplicate-execution, and
-  compatibility boundaries.
-- Never weaken valid test assertions or distort production code to satisfy a
-  stale test.
+After verification, reassess the combined final diff across all affected
+repositories using both review passes. Revisit existing behavior that shares
+changed state, trust boundaries, or assumptions. Check for regressions,
+unrelated edits, and documentation drift even when tests pass.
 
-## 4. Perform a fresh independent re-review
-
-After implementing and running tests, discard prior assumptions and review the
-final combined diff with the main workflow's contract and adversarial lenses:
-
-- **Remediation-diff review:** Inspect the new changes for regressions,
-  exception-order bugs, repeated side effects, security holes, unrelated edits,
-  and doc drift.
-- **Impact check:** Revisit original capabilities wherever the fix changed
-  shared invariants, trust boundaries, or assumptions.
-
-Treat any credible issue introduced by the fix as an active finding: fix it,
-re-run affected validation, and re-review the updated diff. Do not close while a
-remediation-caused defect remains, and do not substitute passing tests for this
-review.
-
-## 5. Deliver
-
-Report per authorized finding: actual change made, evidence fixing the original
-defect, fix-risk validation, fresh re-review outcome, and any unverified areas
-or residual risks. List excluded and newly discovered out-of-scope findings
-separately. If the user asked to update a saved Markdown review file, record
-only verified statuses and evidence there.
+Correct any new defect introduced by the fix, rerun affected checks, and
+review again. Report evidence for each fix and the fresh review outcome.
+List excluded and out-of-scope findings separately.
